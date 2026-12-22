@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #F4F3EF;
+  --color-putty: #EAE8E2;
+  --color-carbon: #111111;
+  --color-stone: #666560;
+  --color-hairline: rgba(17, 17, 17, 0.14);
+  --color-hairline-strong: rgba(17, 17, 17, 0.28);
+  --color-vermilion: #D94E28;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-alabaster);
+    color: var(--color-carbon);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-alabaster);
+    color: var(--color-carbon);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(217, 78, 40, 0.16);
+    color: #111111;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-vermilion);
+    outline-offset: 3px;
+  }
+}
+
+/* Crisp architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F3EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D94E28;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
